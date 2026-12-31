@@ -1,0 +1,10 @@
+services:
+  bonding-server:
+    build: .
+    container_name: duallink-bonding-server
+    restart: unless-stopped
+    ports:
+      - "9443:9443/tcp"
+    environment:
+      BONDING_LISTEN: ":9443"
+      BONDING_AUTH_KEY: "${BONDING_AUTH_KEY:-replace-with-strong-secret}"
